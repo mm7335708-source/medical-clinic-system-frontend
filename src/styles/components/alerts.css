@@ -1,0 +1,35 @@
+.alert,
+.errorAlert {
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  box-shadow: var(--shadow-sm);
+  font-size: var(--fs-label);
+  line-height: var(--lh-relaxed);
+  font-weight: var(--fw-medium);
+  border: 1px solid transparent;
+}
+
+.alertSuccess {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.alertError,
+.errorAlert {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.alertWarning {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.alertInfo {
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-text);
+}

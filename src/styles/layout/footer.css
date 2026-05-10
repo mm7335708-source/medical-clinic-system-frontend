@@ -1,0 +1,52 @@
+.appFooter {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(248, 252, 255, 0.88), rgba(239, 246, 255, 0.9));
+  padding: 12px 24px 14px;
+}
+
+.appFooterInner {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.appFooterBrand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.appFooterBrand strong {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-black);
+}
+
+.appFooterBrand span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.appFooterMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.footerBadge {
+  border: 1px solid rgba(14, 165, 233, 0.26);
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.1);
+  color: #0b4a66;
+  padding: 4px 10px;
+  font-weight: var(--fw-bold);
+}

@@ -1,0 +1,479 @@
+.dashboardPage {
+  gap: 18px;
+}
+
+.dashboardHero {
+  background: radial-gradient(920px 380px at 16% -12%, rgba(14, 165, 233, 0.2), transparent 60%),
+    radial-gradient(900px 340px at 82% 8%, rgba(20, 184, 166, 0.15), transparent 60%), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+}
+
+.dashboardHeroClinic {
+  border-color: rgba(14, 165, 233, 0.26);
+}
+
+.dashboardHeroCompact {
+  grid-template-columns: 1fr;
+  padding: 18px;
+}
+
+.dashboardHeroTitle {
+  margin: 0;
+}
+
+.dashboardHeroSub {
+  margin: 9px 0 0;
+  color: var(--muted);
+  max-width: 72ch;
+  line-height: 1.8;
+}
+
+.dashboardScopeRow {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboardScopeChip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  background: rgba(14, 165, 233, 0.1);
+  color: #0f3d5e;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+.dashboardQuickActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  align-content: start;
+}
+
+.dashboardAreaNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 9px;
+}
+
+.dashboardAreaLink {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: var(--fw-bold);
+  transition: all 0.2s ease;
+}
+
+.dashboardAreaLink:hover {
+  border-color: rgba(14, 165, 233, 0.28);
+  color: #0f3d5e;
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.dashboardAreaLinkActive {
+  border-color: rgba(14, 165, 233, 0.36);
+  color: #0f3d5e;
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.dashboardStatsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboardStatCard {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 252, 255, 0.93));
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+  padding: 14px;
+}
+
+.dashboardStatHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dashboardStatTitle {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.dashboardStatIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.dashboardStatValue {
+  margin-top: 10px;
+  font-size: var(--fs-value);
+  font-weight: var(--fw-black);
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+.dashboardStatSub {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.dashboardStatCardSuccess {
+  border-color: rgba(34, 197, 94, 0.22);
+}
+
+.dashboardStatCardWarning {
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.dashboardStatCardDanger {
+  border-color: rgba(239, 68, 68, 0.24);
+}
+
+.dashboardStatCardInfo {
+  border-color: rgba(14, 165, 233, 0.24);
+}
+
+.dashboardGridTwo {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+}
+
+.dashboardGridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.dashboardPriorityPanel {
+  border-color: rgba(14, 165, 233, 0.26);
+  box-shadow: 0 12px 24px rgba(14, 165, 233, 0.08);
+}
+
+.dashboardSectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  margin-bottom: 12px;
+}
+
+.dashboardSectionTitle {
+  margin: 0;
+}
+
+.dashboardSectionSub {
+  margin: 5px 0 0;
+  color: var(--muted);
+}
+
+.dashboardSectionActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboardTodayMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.dashboardTodayMetric {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.dashboardTodayMetric span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.dashboardTodayMetric strong {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--fs-body-strong);
+}
+
+.dashboardStatusBreakdown {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.dashboardStatusItem {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboardStatusItem strong {
+  font-size: var(--fs-body-strong);
+}
+
+.dashboardCompactList,
+.dashboardUpcomingList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.dashboardAppointmentRow {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.93);
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-color: rgba(15, 23, 42, 0.11);
+}
+
+.dashboardAppointmentMain {
+  min-width: 0;
+}
+
+.dashboardAppointmentPatient {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-extrabold);
+}
+
+.dashboardAppointmentMeta {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.dashboardAppointmentSide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dashboardAppointmentTime {
+  color: var(--muted);
+}
+
+.dashboardPerformanceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.dashboardPerformanceCard {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboardPerformanceCard span {
+  color: var(--muted);
+}
+
+.dashboardPerformanceCard strong {
+  font-size: var(--fs-body-strong);
+}
+
+.dashboardPerformanceCard small {
+  color: var(--muted);
+}
+
+.dashboardOverviewLinks {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dashboardOverviewLinkCard {
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 13px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.dashboardOverviewLinkCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.dashboardOverviewLinkCard h4 {
+  margin: 0;
+  font-size: var(--fs-body-strong);
+  line-height: 1.4;
+}
+
+.dashboardOverviewLinkCard p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.dashboardClinicScopeCard {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 14px;
+}
+
+.dashboardClinicScopeCard h4 {
+  margin: 0;
+}
+
+.dashboardClinicScopeCard p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.dashboardClinicScopeMeta {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dashboardClinicScopeMeta span {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(248, 252, 255, 0.95);
+  padding: 9px 10px;
+  color: var(--muted);
+}
+
+.dashboardProgressTrack {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: #e4edf6;
+  overflow: hidden;
+}
+
+.dashboardProgressBar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #0ea5e9, #2563eb);
+}
+
+.dashboardProgressBarSuccess {
+  background: linear-gradient(90deg, #14b8a6, #22c55e);
+}
+
+.dashboardRankList,
+.dashboardClinicActivityList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dashboardRankItem,
+.dashboardClinicActivityItem {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.93);
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badgeWarn {
+  background: rgba(245, 158, 11, 0.16);
+  color: #7c4a00;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+
+.dashboardRankOrder {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  background: rgba(14, 165, 233, 0.11);
+  color: #0f3d5e;
+  display: grid;
+  place-items: center;
+  font-weight: var(--fw-extrabold);
+}
+
+.dashboardRankContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboardRankName,
+.dashboardClinicActivityName {
+  font-weight: var(--fw-extrabold);
+}
+
+.dashboardRankSub,
+.dashboardClinicActivitySub {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+}
+
+.dashboardRankCount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-weight: var(--fw-extrabold);
+}
+
+.dashboardRankCount span {
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+}
+
+.dashboardClinicActivityStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: var(--muted);
+}

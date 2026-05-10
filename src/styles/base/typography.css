@@ -1,0 +1,119 @@
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-normal);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-black);
+  color: var(--text);
+}
+
+h2 {
+  font-size: var(--fs-title-card);
+}
+
+.pageHeaderTitle,
+.heroTitle {
+  font-size: var(--fs-title-page);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-tight);
+  letter-spacing: 0.1px;
+}
+
+.panelTitle,
+.pageTitle,
+.modalHeader .panelTitle {
+  font-size: var(--fs-title-card);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-tight);
+  letter-spacing: 0.08px;
+}
+
+.pageSubtitle,
+.pageHeaderSub,
+.panelSub,
+.heroSub,
+.fieldMeta,
+.fieldBlock small,
+.highlightLabel,
+.miniStatLabel,
+.tableHead,
+.cellMuted,
+.activityTime,
+.helperText,
+.formNote {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-relaxed);
+  color: var(--muted);
+  letter-spacing: 0.08px;
+}
+
+.cellMain,
+.detailsList strong,
+.patientSummaryItem strong {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-extrabold);
+  line-height: var(--lh-tight);
+}
+
+.miniStatValue,
+.highlightValue,
+.statValue {
+  font-family: var(--font-family-data);
+  font-size: var(--fs-value);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-tight);
+}
+
+.table,
+.detailsList,
+.cardBody,
+.activityText {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-normal);
+  color: #11243a;
+}
+
+.button,
+.linkButton,
+.qaButton {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.fieldBlock {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+}
+
+.fieldBlock > span {
+  font-weight: var(--fw-semibold);
+}
+
+.fieldBlock input,
+.fieldBlock select,
+.fieldBlock textarea,
+.textInput,
+.selectInput {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-normal);
+}
+
+.muted {
+  color: var(--muted);
+}

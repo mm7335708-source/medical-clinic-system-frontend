@@ -1,0 +1,395 @@
+@media (min-width: 1680px) {
+  :root {
+    --content-max-width: 1460px;
+  }
+
+  .dashboardStatsGrid,
+  .reportsKpiGrid,
+  .summaryRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1400px) {
+  :root {
+    --content-max-width: 1240px;
+  }
+
+  .content {
+    padding: 16px 18px 20px;
+  }
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --content-max-width: 1080px;
+  }
+
+  .reportsKpiGrid,
+  .dashboardStatsGrid,
+  .summaryRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .tableRow {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .clinicsTableHead,
+  .clinicsTableRow {
+    min-width: 940px;
+  }
+
+  .doctorsTableHead,
+  .doctorsTableRow {
+    min-width: 960px;
+  }
+
+  .patientsTableHead,
+  .patientsTableRow {
+    min-width: 940px;
+  }
+
+  .patientVisitsTableHead,
+  .patientVisitsTableRow {
+    min-width: 980px;
+  }
+
+  .appointmentsTableHead,
+  .appointmentsTableRow {
+    min-width: 980px;
+  }
+
+  .usersTableHead,
+  .usersTableRow {
+    min-width: 960px;
+  }
+
+  .doctorSchedulesTableHead,
+  .doctorSchedulesTableRow {
+    min-width: 920px;
+  }
+
+  .specialtiesTableHead,
+  .specialtiesTableRow {
+    min-width: 740px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 270px;
+  }
+
+  body.sidebarOpen {
+    overflow: hidden;
+  }
+
+  .main {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    transform: translateX(100%);
+    width: min(82vw, 320px);
+    z-index: 130;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.46);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 120;
+  }
+
+  .sidebarBackdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .content {
+    padding: 14px;
+  }
+
+  .appFooter {
+    padding: 12px 14px;
+  }
+
+  .loginPage {
+    grid-template-columns: 1fr;
+  }
+
+  .loginVisualPanel {
+    padding: 18px 14px 10px;
+  }
+
+  .loginFormPanel {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 14px;
+  }
+
+  .heroCard,
+  .dashboardGrid,
+  .dashboardHero,
+  .dashboardGridTwo,
+  .dashboardGridThree,
+  .dashboardOverviewLinks,
+  .dashboardClinicScopeMeta,
+  .reportsCategoryGrid,
+  .reportsHero {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardTodayMetrics,
+  .dashboardStatusBreakdown,
+  .dashboardPerformanceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardQuickActions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboardAreaNav,
+  .reportsAreaNav {
+    padding: 6px;
+  }
+
+  .dashboardAreaLink,
+  .reportsAreaLink {
+    flex: 1 1 calc(50% - 8px);
+    text-align: center;
+  }
+
+  .pageHeader {
+    gap: 10px;
+  }
+
+  .panelHeader {
+    gap: 8px;
+  }
+
+  .field {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 180px;
+  }
+
+  .reportsFiltersBar .field,
+  .appointmentsToolbar .field {
+    flex: 1 1 100%;
+  }
+
+  .attachmentMockUpload {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .attachmentMockUpload .textInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .textInput,
+  .selectInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .clinicFormGrid,
+  .detailsGrid,
+  .weeklyGrid,
+  .patientSummaryGrid,
+  .patientVisitsRow,
+  .patientVisitsHighlights,
+  .appointmentsToolbar,
+  .visitDetailsMetaGrid,
+  .visitMedicalSections,
+  .userSecurityActions {
+    grid-template-columns: 1fr;
+  }
+
+  .modalBackdrop {
+    padding: 10px;
+  }
+
+  .modalCard {
+    width: 100%;
+    max-height: calc(100vh - 20px);
+    overflow: auto;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .topHeader {
+    padding: 12px;
+  }
+
+  .topHeaderRight {
+    gap: 6px;
+  }
+
+  .headerChip {
+    display: none;
+  }
+
+  .accountTrigger {
+    max-width: min(70vw, 280px);
+  }
+
+  .accountTriggerMeta small {
+    display: none;
+  }
+
+  .reportsKpiGrid,
+  .dashboardStatsGrid,
+  .summaryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboardQuickActions {
+    grid-template-columns: 1fr;
+  }
+
+  .pageHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pageHeaderActions {
+    justify-content: flex-start;
+  }
+
+  .appFooterInner,
+  .appFooterMeta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panelHeader {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .attachmentItemCard {
+    grid-template-columns: 1fr;
+  }
+
+  .reportTable {
+    min-width: 520px;
+  }
+
+  .actionButtonsGroup {
+    flex-wrap: wrap;
+  }
+
+  .loginVisualPanel {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboardAreaLink,
+  .reportsAreaLink {
+    flex: 1 1 100%;
+  }
+
+  .topHeaderLeft {
+    width: 100%;
+  }
+
+  .topHeaderRight {
+    max-width: 48%;
+    justify-content: flex-end;
+  }
+
+  .pageSubtitle {
+    display: none;
+  }
+
+  .content {
+    padding: 12px 10px 14px;
+  }
+
+  .appFooter {
+    padding: 10px;
+  }
+
+  .panelCard,
+  .dashboardHero,
+  .reportSection {
+    padding: 12px;
+  }
+
+  .table {
+    padding: 6px;
+  }
+
+  .tableRow {
+    min-height: 52px;
+    padding: 9px 10px;
+  }
+
+  .reportTable {
+    min-width: 460px;
+  }
+
+  .actionIconButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  .accountTrigger {
+    padding-inline: 6px;
+    min-width: 0;
+  }
+
+  .accountTriggerMeta {
+    display: none;
+  }
+
+  .accountPopover {
+    min-width: min(92vw, 320px);
+  }
+
+  .attachmentMockUpload .textInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .attachmentDraftActions .textInput {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .attachmentItemFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

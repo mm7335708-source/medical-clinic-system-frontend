@@ -1,0 +1,80 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+    direction: rtl;
+  }
+
+  .sidebar,
+  .sidebarBackdrop,
+  .topHeader,
+  .modalBackdrop,
+  .noPrint {
+    display: none !important;
+  }
+
+  .main {
+    margin-right: 0 !important;
+    min-height: auto;
+  }
+
+  .content,
+  .contentInner {
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .page {
+    gap: 8px;
+  }
+
+  .panelCard,
+  .patientHeroCard,
+  .dashboardHero {
+    background: #fff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+  }
+
+  .badge {
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    background: #f8fafc !important;
+  }
+
+  .reportSheet {
+    width: 100%;
+    max-width: none;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10px !important;
+    page-break-inside: avoid;
+  }
+
+  .reportHeader {
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .reportSection {
+    border: 1px solid #d1d5db !important;
+    background: #fff !important;
+    page-break-inside: avoid;
+  }
+
+  .reportTable {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 12px;
+  }
+
+  .reportTable th {
+    background: #f1f5f9 !important;
+  }
+}

@@ -1,0 +1,105 @@
+.button {
+  cursor: pointer;
+  border-radius: 11px;
+  padding: 8px 14px;
+  font: inherit;
+  transition: transform 140ms ease, filter 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 18px rgba(15, 23, 42, 0.1);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.buttonPrimary,
+.primaryButton {
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.96), rgba(20, 184, 166, 0.9));
+  color: #04213b;
+  box-shadow: 0 14px 24px rgba(14, 165, 233, 0.22);
+}
+
+.buttonPrimary:hover,
+.primaryButton:hover {
+  filter: brightness(1.04);
+}
+
+.buttonSecondary,
+.ghostButton {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+}
+
+.buttonSecondary:hover,
+.ghostButton:hover {
+  border-color: rgba(14, 165, 233, 0.3);
+  background: #ffffff;
+}
+
+.buttonWarning {
+  border: 1px solid #f1cf9f;
+  background: #fff6eb;
+  color: #9a5d10;
+}
+
+.buttonWarning:hover {
+  border-color: #e9bf86;
+  background: #fff1df;
+}
+
+.buttonDanger,
+.dangerButton {
+  border: 1px solid #f4b7b7;
+  background: #fef2f2;
+  color: #9f1d1d;
+}
+
+.buttonDanger:hover,
+.dangerButton:hover {
+  border-color: #ef9a9a;
+  background: #fee2e2;
+}
+
+.actionsCell {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 36px;
+}
+
+.actionsCell .button {
+  min-width: 60px;
+}
+
+.linkButton {
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 11px;
+  padding: 7px 10px;
+  font: inherit;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.linkButton:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.24);
+  background: rgba(255, 255, 255, 0.92);
+}

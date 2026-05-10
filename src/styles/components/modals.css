@@ -1,0 +1,36 @@
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.38);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  z-index: 120;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.modalCard {
+  width: min(680px, 100%);
+  max-height: min(calc(100vh - 36px), 860px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 46px rgba(2, 6, 23, 0.2);
+  padding: 18px;
+  font-size: var(--fs-body);
+}
+
+.modalCardCompact {
+  width: min(520px, 100%);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}

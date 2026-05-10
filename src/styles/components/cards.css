@@ -1,0 +1,66 @@
+.miniStat {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 13px;
+}
+
+.miniStatTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.miniStatLabel {
+  color: var(--muted);
+}
+
+.miniStatValue {
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.miniStatIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(34, 197, 94, 0.12));
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.panelCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-height: 0;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  margin-bottom: 14px;
+}
+
+.panelTitle {
+  margin-bottom: 6px;
+}
+
+.panelSub {
+  max-width: 76ch;
+}
+
+.cardBody {
+  line-height: var(--lh-relaxed);
+}

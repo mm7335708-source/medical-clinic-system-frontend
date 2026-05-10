@@ -1,0 +1,37 @@
+@import "./styles/base/variables.css";
+@import "./styles/base/reset.css";
+@import "./styles/base/typography.css";
+
+@import "./styles/layout/app-shell.css";
+@import "./styles/layout/sidebar.css";
+@import "./styles/layout/top-header.css";
+@import "./styles/layout/footer.css";
+
+@import "./styles/components/page-structure.css";
+@import "./styles/components/buttons.css";
+@import "./styles/components/action-buttons.css";
+@import "./styles/components/toolbar.css";
+@import "./styles/components/cards.css";
+@import "./styles/components/branding.css";
+@import "./styles/components/attachments.css";
+@import "./styles/components/tables.css";
+@import "./styles/components/forms.css";
+@import "./styles/components/modals.css";
+@import "./styles/components/alerts.css";
+@import "./styles/components/badges.css";
+@import "./styles/components/empty-states.css";
+@import "./styles/components/route-loader.css";
+@import "./styles/components/utilities.css";
+
+@import "./styles/pages/home.css";
+@import "./styles/pages/details.css";
+@import "./styles/pages/schedules.css";
+@import "./styles/pages/patients.css";
+@import "./styles/pages/patient-visits.css";
+@import "./styles/pages/appointments.css";
+@import "./styles/pages/users.css";
+@import "./styles/pages/reports.css";
+@import "./styles/pages/login.css";
+
+@import "./styles/layout/responsive.css";
+@import "./styles/print.css";

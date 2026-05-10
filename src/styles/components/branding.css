@@ -1,0 +1,52 @@
+.brandMark {
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #07111f;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 1), rgba(34, 197, 94, 1));
+  box-shadow: 0 12px 22px rgba(14, 165, 233, 0.22);
+}
+
+.brandMarkSM {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+}
+
+.brandMarkMD {
+  width: 42px;
+  height: 42px;
+}
+
+.brandMarkLG {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+
+.brandMark svg {
+  width: 72%;
+  height: 72%;
+}
+
+.brandOrbit {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.58);
+  stroke-width: 3;
+}
+
+.brandPulse {
+  fill: none;
+  stroke: #05263a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.brandCross {
+  fill: none;
+  stroke: #f8fdff;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+

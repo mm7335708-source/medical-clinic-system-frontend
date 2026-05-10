@@ -1,0 +1,71 @@
+:root {
+  --brand: #0a2847;
+  --brand-2: #123b63;
+  --accent: #0ea5e9;
+  --accent-2: #17b7a5;
+  --text: #0b1526;
+  --muted: #5b6e85;
+  --border: #dbe5f1;
+  --border-strong: #cfd9e6;
+
+  --bg: #f4f7fb;
+  --bg-2: #eaf1fa;
+  --surface: #ffffff;
+  --surface-2: rgba(255, 255, 255, 0.86);
+  --surface-soft: #f9fcff;
+
+  --sidebar: #0a1020;
+  --sidebar-2: #0c1630;
+  --sidebar-text: rgba(255, 255, 255, 0.92);
+  --sidebar-muted: rgba(255, 255, 255, 0.62);
+
+  --success-bg: #ecfdf3;
+  --success-border: #a7f3d0;
+  --success-text: #136b4e;
+
+  --error-bg: #fef2f2;
+  --error-border: #fecaca;
+  --error-text: #991b1b;
+
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --info-text: #1e4f8a;
+
+  --shadow-sm: 0 6px 14px rgba(9, 18, 33, 0.06);
+  --shadow: 0 14px 30px rgba(9, 18, 33, 0.09);
+  --radius-sm: 12px;
+  --radius: 15px;
+  --sidebar-width: 276px;
+  --content-max-width: 1340px;
+  --font-family-base: "Tajawal", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-family-data: "Segoe UI", Tahoma, Arial, sans-serif;
+
+  --fs-caption: clamp(11px, 0.72vw, 12px);
+  --fs-label: clamp(12px, 0.8vw, 13px);
+  --fs-body: clamp(13px, 0.9vw, 14px);
+  --fs-body-strong: clamp(14px, 0.98vw, 15px);
+  --fs-title-card: clamp(17px, 1.25vw, 19px);
+  --fs-title-page: clamp(24px, 2.2vw, 30px);
+  --fs-title-top: clamp(16px, 1.2vw, 18px);
+  --fs-value: clamp(21px, 1.8vw, 24px);
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  --lh-tight: 1.35;
+  --lh-normal: 1.6;
+  --lh-relaxed: 1.8;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

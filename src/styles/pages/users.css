@@ -1,0 +1,85 @@
+.usersPage,
+.userDetailsPage,
+.profilePage {
+  gap: 14px;
+}
+
+.usersPanelCard .panelHeader {
+  margin-bottom: 14px;
+}
+
+.usersTable {
+  gap: 8px;
+}
+
+.usersTableHead,
+.usersTableRow {
+  grid-template-columns: 1.2fr 0.85fr 0.8fr 0.75fr 1fr 1.4fr;
+}
+
+.usersTableRow .cellMain small {
+  display: block;
+  margin-top: 4px;
+}
+
+.usersActionsGroup {
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.usersFormGrid {
+  gap: 14px;
+}
+
+.userPasswordGrid {
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+.userDetailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.userDetailRow {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.userDetailRow span {
+  color: var(--muted);
+}
+
+.userDetailRow strong {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-extrabold);
+  word-break: break-word;
+}
+
+.userSecurityActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dashboardHeroMicro {
+  grid-template-columns: 1fr;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.dashboardHeroMicro .dashboardHeroTitle {
+  font-size: var(--fs-title-card);
+}
+
+.dashboardHeroMicro .dashboardHeroSub {
+  margin-top: 6px;
+  line-height: var(--lh-relaxed);
+}

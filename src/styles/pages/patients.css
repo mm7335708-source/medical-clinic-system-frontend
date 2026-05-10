@@ -1,0 +1,196 @@
+.patientsPage {
+  gap: 14px;
+}
+
+.patientsPanelCard .panelHeader {
+  margin-bottom: 14px;
+}
+
+.patientsTable {
+  gap: 8px;
+}
+
+.patientsTableHead,
+.patientsTableRow {
+  grid-template-columns: 1.1fr 0.9fr 0.7fr 0.9fr 0.6fr 1.4fr 1.5fr;
+}
+
+.patientAddress {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dateCell {
+  direction: ltr;
+  unicode-bidi: plaintext;
+}
+
+.patientFormGrid {
+  gap: 14px;
+}
+
+.patientDetailsPage {
+  gap: 12px;
+}
+
+.patientHeroCard {
+  background: radial-gradient(900px 420px at 35% 0%, rgba(14, 165, 233, 0.14), transparent 56%),
+    radial-gradient(900px 420px at 80% 40%, rgba(34, 197, 94, 0.1), transparent 55%), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.patientHeroIdentity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.patientAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--brand);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(34, 197, 94, 0.14));
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.patientHeroName {
+  font-size: var(--fs-title-page);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-tight);
+}
+
+.patientHeroSub {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+  line-height: var(--lh-relaxed);
+}
+
+.patientHeroTags {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.patientDetailsActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.patientSectionsTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sectionTab {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.sectionTab:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.26);
+}
+
+.sectionTabActive {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.patientDetailsGrid {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.patientSummaryCard {
+  min-height: 0;
+}
+
+.patientSummaryList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patientSummaryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 10px 12px;
+}
+
+.patientSummaryItem span {
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.patientSummaryItem strong {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-extrabold);
+}
+
+.patientSummaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.patientVisitsTable {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.patientVisitsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1.4fr;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.patientVisitsHead {
+  background: rgba(14, 165, 233, 0.06);
+  border-color: rgba(14, 165, 233, 0.16);
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.patientVisitNote {
+  color: var(--muted);
+  line-height: var(--lh-relaxed);
+}

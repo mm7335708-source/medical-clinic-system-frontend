@@ -1,0 +1,125 @@
+.detailsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--fs-body);
+}
+
+.locationCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coordsText {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+  direction: ltr;
+}
+
+.roleHint {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+  padding-inline: 2px;
+}
+
+.paginationBlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 8px 11px;
+}
+
+.paginationLabel {
+  font-size: var(--fs-label);
+  color: #4f5f76;
+  font-weight: var(--fw-semibold);
+}
+
+.futureInsights,
+.futureNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.futureItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.futureNoteItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activityItem {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 10px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.activityItem:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.18);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.dotBrand {
+  background: var(--brand);
+}
+
+.dotOk {
+  background: var(--brand-2);
+}
+
+.dotNeutral {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+.activityText {
+  font-size: var(--fs-label);
+}
+
+.activityTime {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 900;
+}

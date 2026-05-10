@@ -1,0 +1,140 @@
+.doctorSchedulesPage,
+.doctorSchedulePage {
+  gap: 12px;
+}
+
+.durationPreview {
+  text-align: right;
+}
+
+.timeCell {
+  direction: ltr;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.dayQuickActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daySelectorGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dayChip {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 8px;
+  font: inherit;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.dayChip:hover {
+  transform: translateY(-1px);
+  border-color: rgba(14, 165, 233, 0.36);
+  box-shadow: var(--shadow-sm);
+}
+
+.dayChipActive {
+  border-color: rgba(14, 165, 233, 0.44);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(20, 184, 166, 0.14));
+  color: #073450;
+}
+
+.dayChipBlocked {
+  border-color: rgba(148, 163, 184, 0.45);
+  background: #f3f6fb;
+  color: #74829a;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.dayChipBlocked:hover {
+  transform: none;
+  border-color: rgba(148, 163, 184, 0.45);
+  box-shadow: none;
+}
+
+.selectedDaysSummary {
+  font-size: var(--fs-caption);
+  color: var(--text);
+  font-weight: var(--fw-bold);
+}
+
+.selectedDaysHint {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.recurringHint {
+  margin-bottom: 12px;
+}
+
+.weeklyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.weekDayCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-sm);
+  padding: 12px;
+}
+
+.weekDayCardFilled {
+  border-color: rgba(14, 165, 233, 0.22);
+}
+
+.weekDayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weekDayName {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-extrabold);
+}
+
+.weekDayBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekDayTime {
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+.weekDayTime span:first-child {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.weekDayEmpty {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--fs-label);
+}
+
+.weekDayActions {
+  margin-top: 4px;
+}

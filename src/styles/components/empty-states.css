@@ -1,0 +1,25 @@
+.emptyState {
+  border: 1px dashed rgba(15, 23, 42, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 18px 14px;
+  text-align: center;
+  color: var(--muted);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 252, 255, 0.78));
+}
+
+.emptyStateActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.emptyStateTitle {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.emptyStateSub {
+  color: var(--muted);
+  font-size: 13px;
+}
