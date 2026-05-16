@@ -6,52 +6,15 @@ import type {
   AppointmentUpdateStatusDto,
   AppointmentUpsertDto,
 } from "../types/appointment";
-import {
-  getStatusMeta,
-  normalizeDateOnly,
-  normalizeTimeOnly,
-  toTimeSpan,
-} from "../types/appointment";
+import { getStatusMeta, normalizeDateOnly, normalizeTimeOnly, toTimeSpan } from "../types/appointment";
+import { unwrapApiResponse } from "./apiResponse";
+import { httpClient } from "./httpClient";
+import { normalizePagedResult } from "./paged";
 
 type UnknownRecord = Record<string, unknown>;
 
-function getApiBaseUrl() {
-  if (import.meta.env.DEV) return "";
-  const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  return "";
-}
-
 function isObject(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null;
-}
-
-function toNumber(value: unknown): number {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string") {
-    const parsed = Number(value);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  return 0;
-}
-
-async function parseJsonSafe(response: Response): Promise<unknown> {
-  const text = await response.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
-}
-
-function unwrapData<T = unknown>(value: unknown): T | unknown {
-  if (!isObject(value)) return value;
-  if ("data" in value) return value.data as T;
-  if ("Data" in value) return value.Data as T;
-  if ("item" in value) return value.item as T;
-  if ("Item" in value) return value.Item as T;
-  return value;
 }
 
 function normalizeGuid(value: unknown): string {
@@ -133,25 +96,6 @@ function normalizeCollection(value: unknown): AppointmentResponseDto[] {
   return source.map(normalizeAppointment).filter((item): item is AppointmentResponseDto => item !== null);
 }
 
-async function request(path: string, init?: RequestInit): Promise<unknown> {
-  const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  const data = await parseJsonSafe(response);
-  if (!response.ok) {
-    const message = isObject(data) ? String(data.message ?? data.Message ?? "") || `HTTP ${response.status}` : `HTTP ${response.status}`;
-    throw new Error(message);
-  }
-
-  return data;
-}
-
 function toQueryString(filter: AppointmentFilterRequest): string {
   const params = new URLSearchParams();
   if (filter.doctorId?.trim()) params.set("DoctorId", filter.doctorId.trim());
@@ -224,32 +168,32 @@ function normalizeSlots(value: unknown): string[] {
 
 export const appointmentsApi = {
   async getAll(): Promise<AppointmentResponseDto[]> {
-    const raw = await request("/api/Appointments");
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Appointments");
+    return normalizeCollection(unwrapApiResponse<unknown>(raw));
   },
 
   async getById(id: string): Promise<AppointmentResponseDto> {
-    const raw = await request(`/api/Appointments/${id}`);
-    const normalized = normalizeAppointment(unwrapData(raw));
-    if (!normalized) throw new Error("تعذر تحميل تفاصيل الموعد.");
+    const raw = await httpClient.get<unknown>(`/api/Appointments/${id}`);
+    const normalized = normalizeAppointment(unwrapApiResponse<unknown>(raw));
+    if (!normalized) throw new Error("???? ????? ?????? ??????.");
     return normalized;
   },
 
   async getByDate(dateOnly: string): Promise<AppointmentResponseDto[]> {
-    const params = new URLSearchParams({ appointmentDate: normalizeDateOnly(dateOnly) });
-    const raw = await request(`/api/Appointments/by-date?${params.toString()}`);
-    return normalizeCollection(unwrapData(raw));
+    const params = new URLSearchParams({ date: normalizeDateOnly(dateOnly) });
+    const raw = await httpClient.get<unknown>(`/api/Appointments/by-date?${params.toString()}`);
+    return normalizeCollection(unwrapApiResponse<unknown>(raw));
   },
 
   async getByStatus(status: string): Promise<AppointmentResponseDto[]> {
     const params = new URLSearchParams({ status: status.trim() });
-    const raw = await request(`/api/Appointments/by-status?${params.toString()}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/Appointments/by-status?${params.toString()}`);
+    return normalizeCollection(unwrapApiResponse<unknown>(raw));
   },
 
   async getByDoctor(doctorId: string): Promise<AppointmentResponseDto[]> {
-    const raw = await request(`/api/Appointments/by-doctor/${doctorId}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/Appointments/by-doctor/${doctorId}`);
+    return normalizeCollection(unwrapApiResponse<unknown>(raw));
   },
 
   async getPaged(pageNumber: number, pageSize: number): Promise<AppointmentsQueryResult> {
@@ -257,28 +201,25 @@ export const appointmentsApi = {
       PageNumber: String(pageNumber),
       PageSize: String(pageSize),
     });
-    const raw = await request(`/api/Appointments/paged?${params.toString()}`);
-    const unwrapped = unwrapData(raw);
-    const items = normalizeCollection(unwrapped);
-    const totalCount = isObject(unwrapped)
-      ? toNumber(unwrapped.totalCount ?? unwrapped.TotalCount ?? unwrapped.count ?? unwrapped.Count)
-      : 0;
-    return { items, totalCount: totalCount || items.length, pageNumber, pageSize };
+    const raw = await httpClient.get<unknown>(`/api/Appointments/paged?${params.toString()}`);
+    const paged = normalizePagedResult<unknown>(raw);
+    return {
+      items: normalizeCollection(paged.items),
+      totalCount: paged.totalCount,
+      pageNumber: paged.pageNumber,
+      pageSize: paged.pageSize,
+    };
   },
 
   async getFilteredPaged(filter: AppointmentFilterRequest): Promise<AppointmentsQueryResult> {
     try {
-      const raw = await request(`/api/Appointments/filtered-paged?${toQueryString(filter)}`);
-      const unwrapped = unwrapData(raw);
-      const items = normalizeCollection(unwrapped);
-      const totalCount = isObject(unwrapped)
-        ? toNumber(unwrapped.totalCount ?? unwrapped.TotalCount ?? unwrapped.count ?? unwrapped.Count)
-        : 0;
+      const raw = await httpClient.get<unknown>(`/api/Appointments/filtered-paged?${toQueryString(filter)}`);
+      const paged = normalizePagedResult<unknown>(raw);
       return {
-        items,
-        totalCount: totalCount || items.length,
-        pageNumber: filter.pageNumber,
-        pageSize: filter.pageSize,
+        items: normalizeCollection(paged.items),
+        totalCount: paged.totalCount,
+        pageNumber: paged.pageNumber,
+        pageSize: paged.pageSize,
       };
     } catch {
       const all = await this.getAll();
@@ -288,54 +229,48 @@ export const appointmentsApi = {
 
   async getAvailableSlots(doctorId: string, appointmentDate: string): Promise<string[]> {
     const normalizedDate = normalizeDateOnly(appointmentDate);
-    const params = new URLSearchParams({ DoctorId: doctorId.trim(), AppointmentDate: normalizedDate });
-    const raw = await request(`/api/Appointments/available-slots?${params.toString()}`);
-    return normalizeSlots(unwrapData(raw));
+    const params = new URLSearchParams({ doctorId: doctorId.trim(), date: normalizedDate });
+    const raw = await httpClient.get<unknown>(`/api/Appointments/available-slots?${params.toString()}`);
+    return normalizeSlots(unwrapApiResponse<unknown>(raw));
   },
 
   async create(payload: AppointmentUpsertDto): Promise<AppointmentResponseDto | null> {
     const body = {
-      ...payload,
+      patientId: payload.patientId,
+      doctorId: payload.doctorId,
+      clinicId: payload.clinicId,
       appointmentDate: normalizeDateOnly(payload.appointmentDate),
       startTime: toTimeSpan(payload.startTime),
+      notes: payload.notes,
     };
-    const raw = await request("/api/Appointments", {
-      method: "POST",
-      body: JSON.stringify(body),
-    });
-    return normalizeAppointment(unwrapData(raw));
+    const raw = await httpClient.post<unknown>("/api/Appointments", body);
+    return normalizeAppointment(unwrapApiResponse<unknown>(raw));
   },
 
   async update(id: string, payload: AppointmentUpsertDto): Promise<AppointmentResponseDto | null> {
     const body = {
-      ...payload,
+      patientId: payload.patientId,
+      doctorId: payload.doctorId,
+      clinicId: payload.clinicId,
       appointmentDate: normalizeDateOnly(payload.appointmentDate),
       startTime: toTimeSpan(payload.startTime),
+      notes: payload.notes,
     };
-    const raw = await request(`/api/Appointments/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(body),
-    });
-    return normalizeAppointment(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/Appointments/${id}`, body);
+    return normalizeAppointment(unwrapApiResponse<unknown>(raw));
   },
 
   async cancel(id: string, payload: AppointmentCancelDto): Promise<AppointmentResponseDto | null> {
-    const raw = await request(`/api/Appointments/${id}/cancel`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeAppointment(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/Appointments/${id}/cancel`, payload);
+    return normalizeAppointment(unwrapApiResponse<unknown>(raw));
   },
 
   async updateStatus(id: string, payload: AppointmentUpdateStatusDto): Promise<AppointmentResponseDto | null> {
-    const raw = await request(`/api/Appointments/${id}/status`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeAppointment(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/Appointments/${id}/status`, payload);
+    return normalizeAppointment(unwrapApiResponse<unknown>(raw));
   },
 
   async remove(id: string): Promise<void> {
-    await request(`/api/Appointments/${id}`, { method: "DELETE" });
+    await httpClient.delete<unknown>(`/api/Appointments/${id}`);
   },
 };

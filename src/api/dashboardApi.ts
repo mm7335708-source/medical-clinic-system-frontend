@@ -10,28 +10,13 @@ import type {
   DashboardVisitsSummaryDto,
 } from "../types/dashboard";
 import { normalizeDateOnly, normalizeTimeOnly, safeNumber, safePercent } from "../types/dashboard";
+import { unwrapApiResponse } from "./apiResponse";
+import { httpClient } from "./httpClient";
 
 type UnknownRecord = Record<string, unknown>;
 
-function getApiBaseUrl() {
-  if (import.meta.env.DEV) return "";
-  const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  return "";
-}
-
 function isObject(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null;
-}
-
-async function parseJsonSafe(response: Response): Promise<unknown> {
-  const text = await response.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
 }
 
 function unwrapData<T = unknown>(value: unknown): T | unknown {
@@ -43,22 +28,6 @@ function unwrapData<T = unknown>(value: unknown): T | unknown {
   if ("result" in value) return value.result as T;
   if ("Result" in value) return value.Result as T;
   return value;
-}
-
-async function request(path: string): Promise<unknown> {
-  const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-
-  const data = await parseJsonSafe(response);
-  if (!response.ok) {
-    const message = isObject(data) ? String(data.message ?? data.Message ?? "") || `HTTP ${response.status}` : `HTTP ${response.status}`;
-    throw new Error(message);
-  }
-  return data;
 }
 
 function normalizeSummary(raw: unknown): DashboardSummaryDto {
@@ -204,61 +173,64 @@ function normalizeClinicActivity(raw: unknown): DashboardClinicActivityItem[] {
 
 export const dashboardApi = {
   async getSummary(): Promise<DashboardSummaryDto> {
-    const raw = await request("/api/Dashboard/summary");
-    return normalizeSummary(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/summary");
+    return normalizeSummary(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getTodayAppointments(): Promise<DashboardAppointmentItem[]> {
-    const raw = await request("/api/Dashboard/today-appointments");
-    return normalizeAppointmentCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/today-appointments");
+    return normalizeAppointmentCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getTodayAppointmentsByStatus(): Promise<DashboardStatusCountItem[]> {
-    const raw = await request("/api/Dashboard/today-appointments-by-status");
-    return normalizeStatusCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/today-appointments-by-status");
+    return normalizeStatusCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getUpcomingAppointments(): Promise<DashboardAppointmentItem[]> {
-    const raw = await request("/api/Dashboard/upcoming-appointments");
-    return normalizeAppointmentCollection(unwrapData(raw));
+    const params = new URLSearchParams({ count: "10" });
+    const raw = await httpClient.get<unknown>(`/api/Dashboard/upcoming-appointments?${params.toString()}`);
+    return normalizeAppointmentCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getBusyDoctorsToday(): Promise<DashboardRankItem[]> {
-    const raw = await request("/api/Dashboard/busy-doctors-today");
-    return normalizeRankCollection(unwrapData(raw));
+    const params = new URLSearchParams({ count: "10" });
+    const raw = await httpClient.get<unknown>(`/api/Dashboard/busy-doctors-today?${params.toString()}`);
+    return normalizeRankCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getDailyPerformance(): Promise<DashboardDailyPerformanceDto> {
-    const raw = await request("/api/Dashboard/daily-performance");
-    return normalizeDailyPerformance(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/daily-performance");
+    return normalizeDailyPerformance(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getClinicsActivity(): Promise<DashboardClinicActivityItem[]> {
-    const raw = await request("/api/Dashboard/clinics-activity");
-    return normalizeClinicActivity(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/clinics-activity");
+    return normalizeClinicActivity(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getTodayVisits(): Promise<number> {
-    const raw = await request("/api/Dashboard/today-visits");
-    const unwrapped = unwrapData(raw);
+    const raw = await httpClient.get<unknown>("/api/Dashboard/today-visits");
+    const unwrapped = unwrapData(unwrapApiResponse(raw));
     if (typeof unwrapped === "number" || typeof unwrapped === "string") return safeNumber(unwrapped);
     if (isObject(unwrapped)) return safeNumber(unwrapped.todayVisits ?? unwrapped.TodayVisits ?? unwrapped.count ?? unwrapped.Count);
     return 0;
   },
 
   async getVisitsSummary(): Promise<DashboardVisitsSummaryDto> {
-    const raw = await request("/api/Dashboard/visits-summary");
-    return normalizeVisitsSummary(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/visits-summary");
+    return normalizeVisitsSummary(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getAppointmentsVsVisits(): Promise<DashboardAppointmentsVsVisitsDto> {
-    const raw = await request("/api/Dashboard/appointments-vs-visits");
-    return normalizeAppointmentsVsVisits(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Dashboard/appointments-vs-visits");
+    return normalizeAppointmentsVsVisits(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getBusyClinicsToday(): Promise<DashboardRankItem[]> {
-    const raw = await request("/api/Dashboard/busy-clinics-today");
-    return normalizeRankCollection(unwrapData(raw));
+    const params = new URLSearchParams({ count: "10" });
+    const raw = await httpClient.get<unknown>(`/api/Dashboard/busy-clinics-today?${params.toString()}`);
+    return normalizeRankCollection(unwrapData(unwrapApiResponse(raw)));
   },
 };
 

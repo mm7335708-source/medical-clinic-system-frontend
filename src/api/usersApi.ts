@@ -9,27 +9,14 @@ import type {
   UsersPagedRequest,
   UsersPagedResult,
 } from "../types/user";
+import { unwrapApiResponse } from "./apiResponse";
+import { httpClient } from "./httpClient";
+import { normalizePagedResult } from "./paged";
 
 type UnknownRecord = Record<string, unknown>;
 
-function getApiBaseUrl() {
-  if (import.meta.env.DEV) return "";
-  const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  return "";
-}
-
 function isObject(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null;
-}
-
-function toNumber(value: unknown): number {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string") {
-    const parsed = Number(value);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  return 0;
 }
 
 function toBool(value: unknown): boolean {
@@ -47,16 +34,6 @@ function toNullableString(value: unknown): string | null {
   }
   if (typeof value === "number") return String(value);
   return null;
-}
-
-async function parseJsonSafe(response: Response): Promise<unknown> {
-  const text = await response.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
 }
 
 function unwrapData<T = unknown>(value: unknown): T | unknown {
@@ -120,24 +97,6 @@ function normalizeRolesCollection(value: unknown): RoleResponseDto[] {
   return source.map(normalizeRole).filter((item): item is RoleResponseDto => item !== null);
 }
 
-async function request(path: string, init?: RequestInit): Promise<unknown> {
-  const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  const data = await parseJsonSafe(response);
-  if (!response.ok) {
-    const message = isObject(data) ? String(data.message ?? data.Message ?? "") || `HTTP ${response.status}` : `HTTP ${response.status}`;
-    throw new Error(message);
-  }
-  return data;
-}
-
 function toPagedQuery(requestDto: UsersPagedRequest): string {
   const params = new URLSearchParams();
   params.set("PageNumber", String(requestDto.PageNumber));
@@ -150,98 +109,78 @@ function toPagedQuery(requestDto: UsersPagedRequest): string {
 
 export const usersApi = {
   async create(payload: CreateUserRequestDto): Promise<UserResponseDto | null> {
-    const raw = await request("/api/users", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    return normalizeUser(unwrapData(raw));
+    const raw = await httpClient.post<unknown>("/api/users", payload);
+    return normalizeUser(unwrapData(unwrapApiResponse(raw)));
   },
 
   async update(id: string, payload: UpdateUserRequestDto): Promise<UserResponseDto | null> {
-    const raw = await request(`/api/users/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeUser(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/users/${id}`, payload);
+    return normalizeUser(unwrapData(unwrapApiResponse(raw)));
   },
 
   async updateStatus(id: string, payload: UpdateUserStatusRequestDto): Promise<UserResponseDto | null> {
-    const raw = await request(`/api/users/${id}/status`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeUser(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/users/${id}/status`, payload);
+    return normalizeUser(unwrapData(unwrapApiResponse(raw)));
   },
 
   async resetPassword(id: string, payload: ResetPasswordRequestDto): Promise<void> {
-    await request(`/api/users/${id}/reset-password`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
+    await httpClient.put<unknown>(`/api/users/${id}/reset-password`, payload);
   },
 
   async revokeSessions(id: string): Promise<void> {
-    await request(`/api/users/${id}/revoke-sessions`, {
-      method: "POST",
-    });
+    await httpClient.post<unknown>(`/api/users/${id}/revoke-sessions`);
   },
 
   async getMe(): Promise<UserResponseDto> {
-    const raw = await request("/api/users/me");
-    const user = normalizeUser(unwrapData(raw));
-    if (!user) throw new Error("تعذر تحميل ملف المستخدم الحالي.");
+    const raw = await httpClient.get<unknown>("/api/users/me");
+    const user = normalizeUser(unwrapData(unwrapApiResponse(raw)));
+    if (!user) throw new Error("???? ????? ??? ???????? ??????.");
     return user;
   },
 
   async changeMyPassword(payload: ChangePasswordRequestDto): Promise<void> {
-    await request("/api/users/me/change-password", {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
+    await httpClient.put<unknown>("/api/users/me/change-password", payload);
   },
 
   async getAll(): Promise<UserResponseDto[]> {
-    const raw = await request("/api/users");
-    return normalizeUsersCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/users");
+    return normalizeUsersCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getPaged(requestDto: UsersPagedRequest): Promise<UsersPagedResult> {
-    const raw = await request(`/api/users/paged?${toPagedQuery(requestDto)}`);
-    const unwrapped = unwrapData(raw);
-    const items = normalizeUsersCollection(unwrapped);
-    const totalCount = isObject(unwrapped)
-      ? toNumber(unwrapped.TotalCount ?? unwrapped.totalCount ?? unwrapped.Count ?? unwrapped.count)
-      : items.length;
+    const raw = await httpClient.get<unknown>(`/api/users/paged?${toPagedQuery(requestDto)}`);
+    const paged = normalizePagedResult<unknown>(raw);
+    const items = normalizeUsersCollection(paged.items);
     return {
       Items: items,
-      TotalCount: totalCount || items.length,
-      PageNumber: requestDto.PageNumber,
-      PageSize: requestDto.PageSize,
+      TotalCount: paged.totalCount || items.length,
+      PageNumber: paged.pageNumber || requestDto.PageNumber,
+      PageSize: paged.pageSize || requestDto.PageSize,
     };
   },
 
   async getById(id: string): Promise<UserResponseDto> {
-    const raw = await request(`/api/users/${id}`);
-    const user = normalizeUser(unwrapData(raw));
-    if (!user) throw new Error("تعذر تحميل بيانات المستخدم.");
+    const raw = await httpClient.get<unknown>(`/api/users/${id}`);
+    const user = normalizeUser(unwrapData(unwrapApiResponse(raw)));
+    if (!user) throw new Error("???? ????? ?????? ????????.");
     return user;
   },
 
   async remove(id: string): Promise<void> {
-    await request(`/api/users/${id}`, { method: "DELETE" });
+    await httpClient.delete<unknown>(`/api/users/${id}`);
   },
 };
 
 export const rolesApi = {
   async getAll(): Promise<RoleResponseDto[]> {
-    const raw = await request("/api/roles");
-    return normalizeRolesCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/roles");
+    return normalizeRolesCollection(unwrapApiResponse<unknown>(raw));
   },
 
   async getById(id: string): Promise<RoleResponseDto> {
-    const raw = await request(`/api/roles/${id}`);
-    const role = normalizeRole(unwrapData(raw));
-    if (!role) throw new Error("تعذر تحميل بيانات الدور.");
+    const raw = await httpClient.get<unknown>(`/api/roles/${id}`);
+    const role = normalizeRole(unwrapApiResponse<unknown>(raw));
+    if (!role) throw new Error("???? ????? ?????? ?????.");
     return role;
   },
 };

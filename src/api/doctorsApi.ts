@@ -4,15 +4,11 @@ import type {
   DoctorsQueryResult,
   DoctorUpsertDto,
 } from "../types/doctor";
+import { unwrapApiResponse } from "./apiResponse";
+import { httpClient } from "./httpClient";
+import { normalizePagedResult } from "./paged";
 
 type UnknownRecord = Record<string, unknown>;
-
-function getApiBaseUrl() {
-  if (import.meta.env.DEV) return "";
-  const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  return "";
-}
 
 function isObject(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null;
@@ -25,23 +21,6 @@ function toNumber(value: unknown): number {
     if (Number.isFinite(parsed)) return parsed;
   }
   return 0;
-}
-
-async function parseJsonSafe(response: Response): Promise<unknown> {
-  const text = await response.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
-}
-
-function unwrapData<T = unknown>(value: unknown): T | unknown {
-  if (!isObject(value)) return value;
-  if ("data" in value) return value.data as T;
-  if ("Data" in value) return value.Data as T;
-  return value;
 }
 
 function normalizeDoctor(value: unknown): DoctorResponseDto | null {
@@ -83,24 +62,6 @@ function toQueryString(filter: DoctorFilterRequest): string {
   return params.toString();
 }
 
-async function request(path: string, init?: RequestInit): Promise<unknown> {
-  const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  const data = await parseJsonSafe(response);
-  if (!response.ok) {
-    const msg = isObject(data) ? (String(data.message ?? data.Message ?? "") || `HTTP ${response.status}`) : `HTTP ${response.status}`;
-    throw new Error(msg);
-  }
-  return data;
-}
-
 function applyLocalFilter(source: DoctorResponseDto[], filter: DoctorFilterRequest): DoctorsQueryResult {
   const normalizedName = filter.name?.trim().toLowerCase() ?? "";
 
@@ -124,13 +85,14 @@ function applyLocalFilter(source: DoctorResponseDto[], filter: DoctorFilterReque
 
 export const doctorsApi = {
   async getAll(): Promise<DoctorResponseDto[]> {
-    const raw = await request("/api/Doctors");
-    return normalizeDoctorsCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>("/api/Doctors");
+    const unwrapped = unwrapApiResponse<unknown>(raw);
+    return normalizeDoctorsCollection(unwrapped);
   },
 
   async getById(id: string): Promise<DoctorResponseDto> {
-    const raw = await request(`/api/Doctors/${id}`);
-    const normalized = normalizeDoctor(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/Doctors/${id}`);
+    const normalized = normalizeDoctor(unwrapApiResponse<unknown>(raw));
     if (!normalized) throw new Error("فشل جلب بيانات الطبيب.");
     return normalized;
   },
@@ -138,52 +100,50 @@ export const doctorsApi = {
   async getFilteredPaged(filter: DoctorFilterRequest): Promise<DoctorsQueryResult> {
     try {
       const query = toQueryString(filter);
-      const raw = await request(`/api/Doctors/filtered-paged?${query}`);
-      const unwrapped = unwrapData(raw);
-      const items = normalizeDoctorsCollection(unwrapped);
-      const totalCount = isObject(unwrapped)
-        ? toNumber(unwrapped.totalCount ?? unwrapped.TotalCount ?? unwrapped.count ?? unwrapped.Count)
-        : 0;
+      const raw = await httpClient.get<unknown>(`/api/Doctors/filtered-paged?${query}`);
+      const result = normalizePagedResult<DoctorResponseDto>(raw);
+      
+      // Normalize individual doctor items in the paged result
+      const normalizedItems = result.items
+        .map(normalizeDoctor)
+        .filter((item): item is DoctorResponseDto => item !== null);
 
       return {
-        items,
-        totalCount: totalCount || items.length,
-        pageNumber: filter.pageNumber,
-        pageSize: filter.pageSize,
+        items: normalizedItems,
+        totalCount: result.totalCount,
+        pageNumber: result.pageNumber,
+        pageSize: result.pageSize,
       };
     } catch {
+      // Fallback: fetch all and apply local filter
       const all = await this.getAll();
       return applyLocalFilter(all, filter);
     }
   },
 
   async getByClinic(clinicId: string): Promise<DoctorResponseDto[]> {
-    const raw = await request(`/api/Doctors/by-clinic/${clinicId}`);
-    return normalizeDoctorsCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/Doctors/by-clinic/${clinicId}`);
+    const unwrapped = unwrapApiResponse<unknown>(raw);
+    return normalizeDoctorsCollection(unwrapped);
   },
 
   async getBySpecialty(specialtyId: string): Promise<DoctorResponseDto[]> {
-    const raw = await request(`/api/Doctors/by-specialty/${specialtyId}`);
-    return normalizeDoctorsCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/Doctors/by-specialty/${specialtyId}`);
+    const unwrapped = unwrapApiResponse<unknown>(raw);
+    return normalizeDoctorsCollection(unwrapped);
   },
 
   async create(payload: DoctorUpsertDto): Promise<DoctorResponseDto | null> {
-    const raw = await request("/api/Doctors", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    return normalizeDoctor(unwrapData(raw));
+    const raw = await httpClient.post<unknown>("/api/Doctors", payload);
+    return normalizeDoctor(unwrapApiResponse<unknown>(raw));
   },
 
   async update(id: string, payload: DoctorUpsertDto): Promise<DoctorResponseDto | null> {
-    const raw = await request(`/api/Doctors/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeDoctor(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/Doctors/${id}`, payload);
+    return normalizeDoctor(unwrapApiResponse<unknown>(raw));
   },
 
   async remove(id: string): Promise<void> {
-    await request(`/api/Doctors/${id}`, { method: "DELETE" });
+    await httpClient.delete<unknown>(`/api/Doctors/${id}`);
   },
 };

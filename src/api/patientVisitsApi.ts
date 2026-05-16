@@ -5,44 +5,14 @@ import type {
   PatientVisitUpsertDto,
 } from "../types/patientVisit";
 import { normalizeDateOnly, toBackendDateEnd, toBackendDateStart } from "../types/patientVisit";
+import { unwrapApiResponse } from "./apiResponse";
+import { httpClient } from "./httpClient";
+import { normalizePagedResult } from "./paged";
 
 type UnknownRecord = Record<string, unknown>;
 
-function getApiBaseUrl() {
-  if (import.meta.env.DEV) return "";
-  const fromEnv = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
-  return "";
-}
-
 function isObject(value: unknown): value is UnknownRecord {
   return typeof value === "object" && value !== null;
-}
-
-function toNumber(value: unknown): number {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string") {
-    const parsed = Number(value);
-    if (Number.isFinite(parsed)) return parsed;
-  }
-  return 0;
-}
-
-async function parseJsonSafe(response: Response): Promise<unknown> {
-  const text = await response.text();
-  if (!text) return null;
-  try {
-    return JSON.parse(text) as unknown;
-  } catch {
-    return text;
-  }
-}
-
-function unwrapData<T = unknown>(value: unknown): T | unknown {
-  if (!isObject(value)) return value;
-  if ("data" in value) return value.data as T;
-  if ("Data" in value) return value.Data as T;
-  return value;
 }
 
 function normalizeGuid(value: unknown): string {
@@ -62,6 +32,13 @@ function normalizeNullableGuid(value: unknown): string | null {
 function normalizeOptionalText(value: unknown): string {
   if (value === null || value === undefined) return "";
   return String(value);
+}
+
+function unwrapData<T = unknown>(value: unknown): T | unknown {
+  if (!isObject(value)) return value;
+  if ("data" in value) return value.data as T;
+  if ("Data" in value) return value.Data as T;
+  return value;
 }
 
 function normalizeVisit(value: unknown): PatientVisitResponseDto | null {
@@ -115,26 +92,6 @@ function toQueryString(filter: PatientVisitFilterRequest): string {
   return params.toString();
 }
 
-async function request(path: string, init?: RequestInit): Promise<unknown> {
-  const baseUrl = getApiBaseUrl();
-  const response = await fetch(`${baseUrl}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-  });
-
-  const data = await parseJsonSafe(response);
-  if (!response.ok) {
-    const message = isObject(data)
-      ? String(data.message ?? data.Message ?? "") || `HTTP ${response.status}`
-      : `HTTP ${response.status}`;
-    throw new Error(message);
-  }
-  return data;
-}
-
 function applyLocalFilter(source: PatientVisitResponseDto[], filter: PatientVisitFilterRequest): PatientVisitsQueryResult {
   const normalizedComplaint = filter.chiefComplaint?.trim().toLowerCase() ?? "";
   const normalizedDiagnosis = filter.diagnosis?.trim().toLowerCase() ?? "";
@@ -164,30 +121,35 @@ function applyLocalFilter(source: PatientVisitResponseDto[], filter: PatientVisi
 
 export const patientVisitsApi = {
   async getAll(): Promise<PatientVisitResponseDto[]> {
-    const raw = await request("/api/patient-visits");
-    return normalizeCollection(unwrapData(raw));
+    const params = new URLSearchParams({
+      PageNumber: "1",
+      PageSize: "1000",
+    });
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/paged?${params.toString()}`);
+    const normalizedPaged = normalizePagedResult<unknown>(raw);
+    return normalizeCollection(normalizedPaged.items);
   },
 
   async getById(id: string): Promise<PatientVisitResponseDto> {
-    const raw = await request(`/api/patient-visits/${id}`);
-    const normalized = normalizeVisit(unwrapData(raw));
-    if (!normalized) throw new Error("تعذر تحميل تفاصيل الزيارة.");
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/${id}`);
+    const normalized = normalizeVisit(unwrapData(unwrapApiResponse(raw)));
+    if (!normalized) throw new Error("???? ????? ?????? ???????.");
     return normalized;
   },
 
   async getByPatientId(patientId: string): Promise<PatientVisitResponseDto[]> {
-    const raw = await request(`/api/patient-visits/by-patient/${patientId}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/by-patient/${patientId}`);
+    return normalizeCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getByDoctorId(doctorId: string): Promise<PatientVisitResponseDto[]> {
-    const raw = await request(`/api/patient-visits/by-doctor/${doctorId}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/by-doctor/${doctorId}`);
+    return normalizeCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getByClinicId(clinicId: string): Promise<PatientVisitResponseDto[]> {
-    const raw = await request(`/api/patient-visits/by-clinic/${clinicId}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/by-clinic/${clinicId}`);
+    return normalizeCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getByDateRange(fromDate: string, toDate: string): Promise<PatientVisitResponseDto[]> {
@@ -195,8 +157,8 @@ export const patientVisitsApi = {
       fromDate: toBackendDateStart(fromDate),
       toDate: toBackendDateEnd(toDate),
     });
-    const raw = await request(`/api/patient-visits/by-date?${params.toString()}`);
-    return normalizeCollection(unwrapData(raw));
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/by-date?${params.toString()}`);
+    return normalizeCollection(unwrapData(unwrapApiResponse(raw)));
   },
 
   async getPaged(pageNumber: number, pageSize: number): Promise<PatientVisitsQueryResult> {
@@ -204,34 +166,28 @@ export const patientVisitsApi = {
       PageNumber: String(pageNumber),
       PageSize: String(pageSize),
     });
-    const raw = await request(`/api/patient-visits/paged?${params.toString()}`);
-    const unwrapped = unwrapData(raw);
-    const items = normalizeCollection(unwrapped);
-    const totalCount = isObject(unwrapped)
-      ? toNumber(unwrapped.totalCount ?? unwrapped.TotalCount ?? unwrapped.count ?? unwrapped.Count)
-      : 0;
+    const raw = await httpClient.get<unknown>(`/api/patient-visits/paged?${params.toString()}`);
+    const normalizedPaged = normalizePagedResult<unknown>(raw);
+    const items = normalizeCollection(normalizedPaged.items);
 
     return {
       items,
-      totalCount: totalCount || items.length,
-      pageNumber,
-      pageSize,
+      totalCount: normalizedPaged.totalCount || items.length,
+      pageNumber: normalizedPaged.pageNumber || pageNumber,
+      pageSize: normalizedPaged.pageSize || pageSize,
     };
   },
 
   async getFilteredPaged(filter: PatientVisitFilterRequest): Promise<PatientVisitsQueryResult> {
     try {
-      const raw = await request(`/api/patient-visits/filtered-paged?${toQueryString(filter)}`);
-      const unwrapped = unwrapData(raw);
-      const items = normalizeCollection(unwrapped);
-      const totalCount = isObject(unwrapped)
-        ? toNumber(unwrapped.totalCount ?? unwrapped.TotalCount ?? unwrapped.count ?? unwrapped.Count)
-        : 0;
+      const raw = await httpClient.get<unknown>(`/api/patient-visits/filtered-paged?${toQueryString(filter)}`);
+      const normalizedPaged = normalizePagedResult<unknown>(raw);
+      const items = normalizeCollection(normalizedPaged.items);
       return {
         items,
-        totalCount: totalCount || items.length,
-        pageNumber: filter.pageNumber,
-        pageSize: filter.pageSize,
+        totalCount: normalizedPaged.totalCount || items.length,
+        pageNumber: normalizedPaged.pageNumber || filter.pageNumber,
+        pageSize: normalizedPaged.pageSize || filter.pageSize,
       };
     } catch {
       const all = await this.getAll();
@@ -240,22 +196,16 @@ export const patientVisitsApi = {
   },
 
   async create(payload: PatientVisitUpsertDto): Promise<PatientVisitResponseDto | null> {
-    const raw = await request("/api/patient-visits", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    return normalizeVisit(unwrapData(raw));
+    const raw = await httpClient.post<unknown>("/api/patient-visits", payload);
+    return normalizeVisit(unwrapData(unwrapApiResponse(raw)));
   },
 
   async update(id: string, payload: PatientVisitUpsertDto): Promise<PatientVisitResponseDto | null> {
-    const raw = await request(`/api/patient-visits/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(payload),
-    });
-    return normalizeVisit(unwrapData(raw));
+    const raw = await httpClient.put<unknown>(`/api/patient-visits/${id}`, payload);
+    return normalizeVisit(unwrapData(unwrapApiResponse(raw)));
   },
 
   async remove(id: string): Promise<void> {
-    await request(`/api/patient-visits/${id}`, { method: "DELETE" });
+    await httpClient.delete<unknown>(`/api/patient-visits/${id}`);
   },
 };
