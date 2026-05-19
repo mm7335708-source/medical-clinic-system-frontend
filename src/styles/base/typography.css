@@ -5,6 +5,7 @@ body {
   line-height: var(--lh-normal);
   letter-spacing: 0;
   text-wrap: pretty;
+  color: #0f172a;
 }
 
 h1,
@@ -48,15 +49,13 @@ h2 {
 .fieldBlock small,
 .highlightLabel,
 .miniStatLabel,
-.tableHead,
-.cellMuted,
 .activityTime,
 .helperText,
 .formNote {
-  font-size: var(--fs-caption);
+  font-size: var(--fs-label);
   font-weight: var(--fw-medium);
   line-height: var(--lh-relaxed);
-  color: var(--muted);
+  color: #64748b;
   letter-spacing: 0.08px;
 }
 
@@ -85,6 +84,18 @@ h2 {
   font-weight: var(--fw-medium);
   line-height: var(--lh-normal);
   color: #11243a;
+}
+
+.tableHead {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-extrabold);
+  color: #334155;
+}
+
+.cellMuted {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: #475569;
 }
 
 .button,

@@ -124,7 +124,10 @@ export const usersApi = {
   },
 
   async resetPassword(id: string, payload: ResetPasswordRequestDto): Promise<void> {
-    await httpClient.put<unknown>(`/api/users/${id}/reset-password`, payload);
+    await httpClient.put<unknown>(`/api/users/${id}/reset-password`, {
+      newPassword: payload.NewPassword,
+      confirmNewPassword: payload.ConfirmPassword,
+    });
   },
 
   async revokeSessions(id: string): Promise<void> {

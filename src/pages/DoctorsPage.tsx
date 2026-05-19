@@ -1,8 +1,10 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { clinicsApi } from "../api/clinicsApi";
 import { doctorsApi } from "../api/doctorsApi";
+import { specialtiesApi } from "../api/specialtiesApi";
 import { ActionButtonsGroup, ActionIconButton, ActionIconLink, ActionTextButton } from "../ui/ActionButtons";
 import type { ClinicResponseDto } from "../types/clinic";
+import type { SpecialtyResponseDto } from "../types/specialty";
 import type {
   DoctorFilterRequest,
   DoctorFormErrors,
@@ -26,13 +28,6 @@ type OptionItem = {
   id: string;
   name: string;
 };
-
-const fallbackSpecialties: OptionItem[] = [
-  { id: "specialty-internal", name: "باطنية" },
-  { id: "specialty-dental", name: "أسنان" },
-  { id: "specialty-pediatrics", name: "أطفال" },
-  { id: "specialty-cardiology", name: "قلب" },
-];
 
 function toPayload(values: DoctorFormState): DoctorUpsertDto {
   return {
@@ -77,6 +72,7 @@ function validateDoctor(values: DoctorFormState): DoctorFormErrors {
 export default function DoctorsPage() {
   const [doctors, setDoctors] = useState<DoctorResponseDto[]>([]);
   const [clinics, setClinics] = useState<ClinicResponseDto[]>([]);
+  const [specialties, setSpecialties] = useState<SpecialtyResponseDto[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -110,7 +106,7 @@ export default function DoctorsPage() {
 
   const specialtyOptions = useMemo<OptionItem[]>(() => {
     const map = new Map<string, string>();
-    for (const specialty of fallbackSpecialties) {
+    for (const specialty of specialties) {
       map.set(specialty.id, specialty.name);
     }
     for (const doctor of doctors) {
@@ -122,7 +118,7 @@ export default function DoctorsPage() {
       map.set(editTarget.specialtyId, editTarget.specialtyName || `اختصاص ${editTarget.specialtyId}`);
     }
     return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
-  }, [doctors, editTarget]);
+  }, [doctors, editTarget, specialties]);
 
   const linkedClinicCount = useMemo(
     () => new Set(doctors.map((doctor) => doctor.clinicId).filter(Boolean)).size,
@@ -142,6 +138,15 @@ export default function DoctorsPage() {
       setClinics(result);
     } catch {
       setClinics([]);
+    }
+  }
+
+  async function loadSpecialties() {
+    try {
+      const result = await specialtiesApi.getAll();
+      setSpecialties(result);
+    } catch {
+      setSpecialties([]);
     }
   }
 
@@ -170,6 +175,7 @@ export default function DoctorsPage() {
 
   useEffect(() => {
     void loadClinics();
+    void loadSpecialties();
   }, []);
 
   useEffect(() => {
@@ -223,6 +229,12 @@ export default function DoctorsPage() {
   async function submitForm(event: FormEvent) {
     event.preventDefault();
     const errors = validateDoctor(formValues);
+    if (clinicOptions.length === 0 && !errors.clinicId) {
+      errors.clinicId = "Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø¹ÙŠØ§Ø¯Ø© Ù…Ø·Ù„ÙˆØ¨.";
+    }
+    if (specialtyOptions.length === 0 && !errors.specialtyId) {
+      errors.specialtyId = "Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø§Ø®ØªØµØ§Øµ Ù…Ø·Ù„ÙˆØ¨.";
+    }
     setFormErrors(errors);
     if (Object.keys(errors).length > 0) {
       setErrorMessage("تحقق من الحقول المطلوبة قبل الحفظ.");
@@ -613,3 +625,7 @@ export default function DoctorsPage() {
     </div>
   );
 }
+
+
+
+

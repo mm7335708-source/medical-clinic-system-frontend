@@ -35,3 +35,6 @@
 
 @import "./styles/layout/responsive.css";
 @import "./styles/print.css";
+
+@tailwind components;
+@tailwind utilities;

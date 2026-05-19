@@ -21,7 +21,7 @@
 
 .content {
   flex: 1 1 auto;
-  padding: 20px 24px 26px;
+  padding: 18px 18px 24px;
   text-align: right;
   width: 100%;
   margin: 0;
@@ -29,11 +29,10 @@
 }
 
 .contentInner {
-  max-width: var(--content-max-width);
+  max-width: min(100%, var(--content-max-width));
   width: 100%;
-  margin-inline-start: 0;
-  margin-inline-end: auto;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }

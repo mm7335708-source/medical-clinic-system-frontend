@@ -1,29 +1,19 @@
 .actionButtonsGroup {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  @apply flex items-center gap-2;
   flex-wrap: nowrap;
   min-height: 34px;
 }
 
 .actionIconButton {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition;
   box-sizing: border-box;
-  box-shadow: var(--shadow-sm);
   text-decoration: none;
   cursor: pointer;
   transition: transform 130ms ease, border-color 130ms ease, background 130ms ease, color 130ms ease, box-shadow 130ms ease;
 }
 
 .actionIconButton:hover {
+  @apply -translate-y-px border-cyan-400/40 bg-white shadow-md;
   transform: translateY(-1px);
   border-color: rgba(14, 165, 233, 0.34);
   background: #fff;
@@ -52,18 +42,9 @@
 }
 
 .actionTextButton {
+  @apply inline-flex min-h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-bold leading-tight text-slate-700 shadow-sm transition;
   min-height: 34px;
-  border-radius: 10px;
-  padding: 6px 10px;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
   box-sizing: border-box;
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
   font-size: var(--fs-label);
   font-weight: var(--fw-bold);
@@ -73,11 +54,13 @@
 }
 
 .actionTextButton:hover {
+  @apply -translate-y-px shadow-md;
   transform: translateY(-1px);
   box-shadow: 0 8px 16px rgba(15, 23, 42, 0.1);
 }
 
 .actionToneView {
+  @apply border-cyan-300 bg-cyan-50 text-cyan-800;
   color: #0b4a66;
   border-color: rgba(14, 165, 233, 0.24);
   background: rgba(14, 165, 233, 0.1);
@@ -89,6 +72,7 @@
 }
 
 .actionToneEdit {
+  @apply border-amber-300 bg-amber-50 text-amber-700;
   color: #9a5d10;
   border-color: #efc488;
   background: #fff4e6;
@@ -100,6 +84,7 @@
 }
 
 .actionToneSave {
+  @apply border-teal-300 text-slate-950;
   color: #063a30;
   border-color: rgba(20, 184, 166, 0.35);
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(20, 184, 166, 0.92));
@@ -110,6 +95,7 @@
 }
 
 .actionToneDelete {
+  @apply border-red-300 bg-red-50 text-red-700;
   color: #9f1d1d;
   border-color: #f3bbbb;
   background: #fef2f2;
@@ -121,6 +107,7 @@
 }
 
 .actionToneCancel {
+  @apply border-orange-300 bg-orange-50 text-orange-700;
   color: #8b2e15;
   border-color: #f4c5a8;
   background: #fff1e8;

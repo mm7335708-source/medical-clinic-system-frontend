@@ -34,12 +34,13 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
-  color: #536a80;
+  color: #475569;
   font-size: var(--fs-label);
 }
 
 .fieldBlock input,
 .fieldBlock select {
+  @apply text-[15px] text-slate-800;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 11px 13px;
@@ -52,6 +53,7 @@
 }
 
 .fieldBlock textarea {
+  @apply text-[15px] text-slate-800;
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 11px 13px;
