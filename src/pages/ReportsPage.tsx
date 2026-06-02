@@ -21,7 +21,7 @@ export default function ReportsPage() {
 
   if (isLoading) {
     return (
-      <div className="page reportsPage">
+      <div className="page reportsPage pageDashboard pageWide">
         <div className="alert alertInfo">جاري تجهيز وحدة التقارير...</div>
       </div>
     );
@@ -30,7 +30,7 @@ export default function ReportsPage() {
   const summary = summarizeAppointmentsVsVisits(appointments, visits);
 
   return (
-    <div className="page reportsPage">
+    <div className="page reportsPage pageDashboard pageWide">
       <section className="dashboardHero dashboardHeroClinic reportsHero">
         <div>
           <h1 className="dashboardHeroTitle">مركز التقارير والتحليلات</h1>

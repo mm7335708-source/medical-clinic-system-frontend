@@ -1,6 +1,6 @@
 @media (min-width: 1680px) {
   :root {
-    --content-max-width: 1360px;
+    --content-max-width: 1680px;
   }
 
   .dashboardStatsGrid,
@@ -12,10 +12,10 @@
 
 @media (max-width: 1400px) {
   :root {
-    --content-max-width: 1260px;
+    --content-max-width: 1320px;
   }
 
-  .content { padding: 16px 16px 20px; }
+  .content { padding: 14px 14px 18px; }
 }
 
 @media (max-width: 1200px) {
@@ -126,7 +126,7 @@
   }
 
   .content {
-    padding: 14px 12px 16px;
+    padding: 12px 10px 14px;
   }
 
   .appFooter {
@@ -241,7 +241,7 @@
 
 @media (max-width: 760px) {
   .topHeader {
-    padding: 12px;
+    padding: 10px 11px;
   }
 
   .topHeaderRight {
@@ -332,7 +332,7 @@
   }
 
   .content {
-    padding: 12px 10px 14px;
+    padding: 10px 8px 12px;
   }
 
   .appFooter {

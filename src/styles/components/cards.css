@@ -1,5 +1,5 @@
 .miniStat {
-  @apply rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm;
+  @apply rounded-xl border border-slate-200 bg-white/95 p-3 shadow-[0_10px_20px_rgba(15,23,42,0.09)];
 }
 
 .miniStatTop {
@@ -8,10 +8,15 @@
 
 .miniStatLabel {
   @apply text-slate-600;
+  font-weight: var(--fw-semibold);
 }
 
 .miniStatValue {
   @apply mt-2 text-slate-900;
+  font-size: clamp(26px, 2.2vw, 32px);
+  font-weight: var(--fw-black);
+  line-height: 1.05;
+  letter-spacing: 0.2px;
 }
 
 .miniStatIcon {
@@ -22,7 +27,7 @@
 }
 
 .panelCard {
-  @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_20px_rgba(15,23,42,0.06)];
+  @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_26px_rgba(15,23,42,0.1)];
   min-height: 0;
 }
 

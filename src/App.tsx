@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { BarChart3, Building2, CalendarCheck, CalendarClock, ClipboardPlus, GraduationCap, LayoutDashboard, Stethoscope, UserCircle, UserCog, UsersRound, type LucideIcon } from "lucide-react";
 import AppFooter from "./components/common/AppFooter";
 import BrandMark from "./components/common/BrandMark";
 import { BRANDING } from "./config/branding";
@@ -8,6 +9,7 @@ import { useAuth } from "./auth/AuthContext";
 type NavItem = {
   to: string;
   label: string;
+  icon: LucideIcon;
   end?: boolean;
   roles?: string[];
 };
@@ -21,31 +23,31 @@ const navGroups: NavGroup[] = [
   {
     title: "عمليات اليوم",
     items: [
-      { to: "/dashboard", label: "لوحة التشغيل", end: true },
-      { to: "/appointments", label: "المواعيد" },
-      { to: "/patient-visits", label: "زيارات المرضى" },
+      { to: "/dashboard", label: "لوحة التشغيل", end: true, icon: LayoutDashboard },
+      { to: "/appointments", label: "المواعيد", icon: CalendarCheck },
+      { to: "/patient-visits", label: "زيارات المرضى", icon: ClipboardPlus },
     ],
   },
   {
     title: "البيانات الطبية",
     items: [
-      { to: "/patients", label: "المرضى" },
-      { to: "/doctors", label: "الأطباء" },
-      { to: "/doctor-schedules", label: "جداول الدوام" },
-      { to: "/clinics", label: "العيادات" },
-      { to: "/specialties", label: "الاختصاصات" },
+      { to: "/patients", label: "المرضى", icon: UsersRound },
+      { to: "/doctors", label: "الأطباء", icon: Stethoscope },
+      { to: "/doctor-schedules", label: "جداول الدوام", icon: CalendarClock },
+      { to: "/clinics", label: "العيادات", icon: Building2 },
+      { to: "/specialties", label: "الاختصاصات", icon: GraduationCap },
     ],
   },
   {
     title: "الإدارة",
     items: [
-      { to: "/users", label: "المستخدمون" },
-      { to: "/reports", label: "التقارير" },
+      { to: "/users", label: "المستخدمون", icon: UserCog },
+      { to: "/reports", label: "التقارير", icon: BarChart3 },
     ],
   },
   {
     title: "الحساب",
-    items: [{ to: "/profile", label: "ملفي الشخصي" }],
+    items: [{ to: "/profile", label: "ملفي الشخصي", icon: UserCircle }],
   },
 ];
 
@@ -168,7 +170,8 @@ function App() {
                     onClick={closeSidebar}
                     className={({ isActive }) => (isActive ? "navLink navLinkActive" : "navLink")}
                   >
-                    {item.label}
+                    <item.icon className="navLinkIcon" aria-hidden="true" />
+                    <span className="navLinkText">{item.label}</span>
                   </NavLink>
                 ))}
               </div>
@@ -219,9 +222,7 @@ function App() {
                   <strong>{accountName}</strong>
                   <small>{accountRole}</small>
                 </span>
-                <span className="accountTriggerChevron" aria-hidden="true">
-                  ▾
-                </span>
+                <span className="accountTriggerChevron" aria-hidden="true">▾</span>
               </button>
 
               {isAccountMenuOpen ? (
@@ -262,3 +263,5 @@ function App() {
 }
 
 export default App;
+
+

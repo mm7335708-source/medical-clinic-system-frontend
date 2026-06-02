@@ -207,7 +207,7 @@ export default function SpecialtiesPage() {
   }
 
   return (
-    <div className="page">
+    <div className="page pageDataTable pageWide">
       <div className="pageHeader">
         <div>
           <div className="pageHeaderTitle">الاختصاصات</div>

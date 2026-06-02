@@ -1,11 +1,11 @@
 .actionButtonsGroup {
   @apply flex items-center gap-2;
   flex-wrap: nowrap;
-  min-height: 34px;
+  min-height: 36px;
 }
 
 .actionIconButton {
-  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 shadow-sm transition;
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 shadow-sm transition;
   box-sizing: border-box;
   text-decoration: none;
   cursor: pointer;
@@ -35,8 +35,8 @@
 
 .actionIconButton svg,
 .actionTextButton svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
   flex: 0 0 auto;
 }
@@ -60,15 +60,15 @@
 }
 
 .actionToneView {
-  @apply border-cyan-300 bg-cyan-50 text-cyan-800;
-  color: #0b4a66;
-  border-color: rgba(14, 165, 233, 0.24);
-  background: rgba(14, 165, 233, 0.1);
+  @apply border-sky-300 bg-sky-50 text-sky-800;
+  color: #0c4a6e;
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(14, 165, 233, 0.12);
 }
 
 .actionToneView:hover {
-  border-color: rgba(14, 165, 233, 0.4);
-  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.2);
 }
 
 .actionToneEdit {
@@ -79,7 +79,7 @@
 }
 
 .actionToneEdit:hover {
-  border-color: #dfb06f;
+  border-color: #d9a463;
   background: #ffedd5;
 }
 
@@ -101,9 +101,20 @@
   background: #fef2f2;
 }
 
+.actionToneProfile {
+  color: #334155;
+  border-color: rgba(148, 163, 184, 0.55);
+  background: #f8fafc;
+}
+
+.actionToneProfile:hover {
+  border-color: rgba(100, 116, 139, 0.65);
+  background: #f1f5f9;
+}
+
 .actionToneDelete:hover {
-  border-color: #eaa0a0;
-  background: #fee2e2;
+  border-color: #e28686;
+  background: #fecaca;
 }
 
 .actionToneCancel {

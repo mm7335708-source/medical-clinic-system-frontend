@@ -29,7 +29,7 @@ h2 {
   font-size: var(--fs-title-page);
   font-weight: var(--fw-black);
   line-height: var(--lh-tight);
-  letter-spacing: 0.1px;
+  letter-spacing: 0.18px;
 }
 
 .panelTitle,
@@ -38,7 +38,7 @@ h2 {
   font-size: var(--fs-title-card);
   font-weight: var(--fw-black);
   line-height: var(--lh-tight);
-  letter-spacing: 0.08px;
+  letter-spacing: 0.2px;
 }
 
 .pageSubtitle,
@@ -89,13 +89,13 @@ h2 {
 .tableHead {
   font-size: var(--fs-label);
   font-weight: var(--fw-extrabold);
-  color: #334155;
+  color: #2b3f57;
 }
 
 .cellMuted {
   font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
-  color: #475569;
+  font-weight: var(--fw-semibold);
+  color: #334155;
 }
 
 .button,

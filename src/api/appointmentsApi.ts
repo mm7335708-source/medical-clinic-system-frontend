@@ -261,7 +261,10 @@ export const appointmentsApi = {
   },
 
   async cancel(id: string, payload: AppointmentCancelDto): Promise<AppointmentResponseDto | null> {
-    const raw = await httpClient.put<unknown>(`/api/Appointments/${id}/cancel`, payload);
+    const body = {
+      reason: String(payload.cancellationReason ?? "").trim(),
+    };
+    const raw = await httpClient.put<unknown>(`/api/Appointments/${id}/cancel`, body);
     return normalizeAppointment(unwrapApiResponse<unknown>(raw));
   },
 

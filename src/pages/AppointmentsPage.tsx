@@ -723,8 +723,9 @@ export default function AppointmentsPage() {
   }
 
   return (
-    <div className="page appointmentsPage">
-      <div className="pageHeader">
+    <div className="page appointmentsPage pageDataTable pageWide w-full space-y-2 px-0.5 lg:px-1">
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+      <div className="pageHeader !rounded-none !border-0 !bg-transparent !p-4 lg:!p-5 !shadow-none">
         <div>
           <h1 className="pageHeaderTitle">المواعيد</h1>
           <div className="pageHeaderSub">إدارة مواعيد العيادة ضمن نطاق المستخدم الحالي لضمان دقة التشغيل.</div>
@@ -737,104 +738,133 @@ export default function AppointmentsPage() {
           ) : null}
         </div>
       </div>
+      </section>
 
-      <div className="alert alertInfo">
+      <div className="alert alertInfo !mb-0 !rounded-xl !py-2.5">
         نطاق العمل الحالي: <strong>{currentClinicName}</strong>.{" "}
         {isDoctorUser ? "حساب الطبيب يعرض مواعيد الطبيب الحالي فقط." : "إنشاء الموعد يتم تلقائياً داخل هذه العيادة."}
         {isUsingPreview ? " (بيانات تجريبية)" : ""}
+        <span className="mr-2 inline-flex rounded-full border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
+          العيادة الحالية: {currentClinicName}
+        </span>
       </div>
 
-      <div className="toolbarCard appointmentsToolbar">
-        <label className="toolbarField">
-          <span>بحث</span>
-          <input
-            value={searchFilter}
-            onChange={(event) => setSearchFilter(event.target.value)}
-            placeholder="ابحث بالمريض أو الطبيب..."
-          />
-        </label>
+     <div className="toolbarCard appointmentsToolbar !rounded-xl !border-slate-200 !bg-white !p-3 !shadow-[0_8px_18px_rgba(15,23,42,0.06)]">
+  <div className="flex w-full flex-wrap items-end gap-2 xl:flex-nowrap">
+    <label className="toolbarField flex-none basis-full md:basis-[calc(40%-0.25rem)] xl:basis-auto xl:w-[280px]">
+      <span>بحث</span>
+      <input
+        className="!h-11 !w-full !rounded-xl !border !border-slate-300 !bg-white !text-slate-800 !shadow-sm !outline-none !placeholder:text-slate-500 hover:!border-slate-400 focus:!border-cyan-500 focus:!ring-2 focus:!ring-cyan-100"
+        value={searchFilter}
+        onChange={(event) => setSearchFilter(event.target.value)}
+        placeholder="ابحث بالمريض أو الطبيب..."
+      />
+    </label>
 
-        <label className="toolbarField">
-          <span>العيادة</span>
-          <input value={currentClinicName} readOnly />
-        </label>
+    <label className="toolbarField mr-6 flex-none basis-full md:basis-[calc(50%-0.25rem)] xl:basis-auto xl:w-[240px]">
+      <span>الطبيب</span>
+      <select
+        className="!h-11 !w-full !rounded-xl !border !border-slate-300 !bg-white !text-slate-800 !shadow-sm !outline-none hover:!border-slate-400 focus:!border-cyan-500 focus:!ring-2 focus:!ring-cyan-100"
+        value={effectiveDoctorFilter}
+        onChange={(event) => setDoctorFilter(event.target.value)}
+        disabled={isDoctorUser}
+      >
+        <option value="all">كل الأطباء في العيادة</option>
+        {doctorOptions.map((doctor) => (
+          <option key={doctor.id} value={doctor.id}>
+            {doctor.label}
+          </option>
+        ))}
+      </select>
+    </label>
 
-        <label className="toolbarField">
-          <span>الطبيب</span>
-          <select value={effectiveDoctorFilter} onChange={(event) => setDoctorFilter(event.target.value)} disabled={isDoctorUser}>
-            <option value="all">كل الأطباء في العيادة</option>
-            {doctorOptions.map((doctor) => (
-              <option key={doctor.id} value={doctor.id}>
-                {doctor.label}
-              </option>
-            ))}
-          </select>
-        </label>
+    <label className="toolbarField flex-none basis-full md:basis-[calc(50%-0.25rem)] xl:basis-auto xl:w-[170px]">
+      <span>الحالة</span>
+      <select
+        className="!h-11 !w-full !rounded-xl !border !border-slate-300 !bg-white !text-slate-800 !shadow-sm !outline-none hover:!border-slate-400 focus:!border-cyan-500 focus:!ring-2 focus:!ring-cyan-100"
+        value={statusFilter}
+        onChange={(event) => setStatusFilter(event.target.value)}
+      >
+        <option value="all">كل الحالات</option>
+        {appointmentStatusOptions.map((status) => (
+          <option key={status.value} value={String(status.value)}>
+            {status.label}
+          </option>
+        ))}
+      </select>
+    </label>
 
-        <label className="toolbarField">
-          <span>الحالة</span>
-          <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
-            <option value="all">كل الحالات</option>
-            {appointmentStatusOptions.map((status) => (
-              <option key={status.value} value={String(status.value)}>
-                {status.label}
-              </option>
-            ))}
-          </select>
-        </label>
+    <label className="toolbarField flex-none basis-full md:basis-[calc(50%-0.25rem)] xl:basis-auto xl:w-[190px]">
+      <span>التاريخ</span>
+      <input
+        className="!h-11 !w-full !rounded-xl !border !border-slate-300 !bg-white !text-slate-800 !shadow-sm !outline-none hover:!border-slate-400 focus:!border-cyan-500 focus:!ring-2 focus:!ring-cyan-100"
+        type="date"
+        value={dateFilter}
+        onChange={(event) => setDateFilter(event.target.value)}
+      />
+    </label>
 
-        <label className="toolbarField">
-          <span>التاريخ</span>
-          <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.target.value)} />
-        </label>
+    {allowCrossClinicView ? (
+      <label className="toolbarField flex-none basis-full md:basis-[calc(50%-0.25rem)] xl:basis-auto xl:w-[220px]">
+        <span>تحويل النطاق (إداري)</span>
+        <select
+          className="!h-11 !w-full !rounded-xl !border !border-slate-300 !bg-white !text-slate-800 !shadow-sm !outline-none hover:!border-slate-400 focus:!border-cyan-500 focus:!ring-2 focus:!ring-cyan-100"
+          value={crossClinicFilter}
+          onChange={(event) => setCrossClinicFilter(event.target.value)}
+        >
+          <option value="all">كل العيادات</option>
+          {clinics.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : null}
 
-        {allowCrossClinicView ? (
-          <label className="toolbarField">
-            <span>تحويل النطاق (إداري)</span>
-            <select value={crossClinicFilter} onChange={(event) => setCrossClinicFilter(event.target.value)}>
-              <option value="all">كل العيادات</option>
-              {clinics.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
+    <div className="flex flex-none basis-full items-end gap-2 md:basis-auto xl:ms-auto xl:self-end">
+      <button
+        className="button buttonSecondary !h-11 !min-w-[84px] !px-3"
+        type="button"
+        onClick={() => void loadAppointments(1)}
+        disabled={isLoading}
+      >
+        تحديث
+      </button>
+      <button
+        className="button buttonSecondary !h-11 !min-w-[104px] !px-3"
+        type="button"
+        onClick={resetFilters}
+      >
+        إعادة ضبط
+      </button>
+    </div>
+  </div>
+</div>
 
-        <div className="toolbarActions">
-          <button className="button buttonSecondary" type="button" onClick={() => void loadAppointments(1)} disabled={isLoading}>
-            تحديث
-          </button>
-          <button className="button buttonSecondary" type="button" onClick={resetFilters}>
-            إعادة ضبط
-          </button>
-        </div>
-      </div>
-
-      <div className="summaryRow">
-        <div className="miniStat">
+      <div className="summaryRow !gap-2.5">
+        <div className="miniStat !min-h-[88px] !rounded-xl !border-slate-200 !bg-white !shadow-[0_6px_14px_rgba(15,23,42,0.05)]">
           <div className="miniStatTop">
             <div className="miniStatLabel">إجمالي المواعيد</div>
             <div className="miniStatIcon">📅</div>
           </div>
           <div className="miniStatValue">{totalCount}</div>
         </div>
-        <div className="miniStat">
+        <div className="miniStat !min-h-[88px] !rounded-xl !border-slate-200 !bg-white !shadow-[0_6px_14px_rgba(15,23,42,0.05)]">
           <div className="miniStatTop">
             <div className="miniStatLabel">مواعيد اليوم</div>
             <div className="miniStatIcon">🕒</div>
           </div>
           <div className="miniStatValue">{todayCount}</div>
         </div>
-        <div className="miniStat">
+        <div className="miniStat !min-h-[88px] !rounded-xl !border-slate-200 !bg-white !shadow-[0_6px_14px_rgba(15,23,42,0.05)]">
           <div className="miniStatTop">
             <div className="miniStatLabel">المواعيد القادمة</div>
             <div className="miniStatIcon">⏭️</div>
           </div>
           <div className="miniStatValue">{upcomingCount}</div>
         </div>
-        <div className="miniStat">
+        <div className="miniStat !min-h-[88px] !rounded-xl !border-slate-200 !bg-white !shadow-[0_6px_14px_rgba(15,23,42,0.05)]">
           <div className="miniStatTop">
             <div className="miniStatLabel">المواعيد الملغاة</div>
             <div className="miniStatIcon">🚫</div>
@@ -843,11 +873,11 @@ export default function AppointmentsPage() {
         </div>
       </div>
 
-      {infoMessage ? <div className="alert alertInfo">{infoMessage}</div> : null}
+      {infoMessage ? <div className="alert alertInfo !rounded-xl !py-2.5">{infoMessage}</div> : null}
       {successMessage ? <div className="alert alertSuccess">{successMessage}</div> : null}
       {errorMessage ? <div className="alert alertError">{errorMessage}</div> : null}
 
-      <div className="panelCard appointmentsPanelCard">
+      <div className="panelCard appointmentsPanelCard !rounded-2xl !border-slate-300 !shadow-[0_12px_30px_rgba(15,23,42,0.09)]">
         <div className="panelHeader">
           <div>
             <div className="panelTitle">قائمة المواعيد</div>
@@ -894,8 +924,8 @@ export default function AppointmentsPage() {
             </div>
           </div>
         ) : (
-          <div className="table appointmentsTable">
-            <div className="tableRow tableHead appointmentsTableHead">
+          <div className="table appointmentsTable overflow-x-auto border-slate-300 bg-white p-1 shadow-[0_8px_16px_rgba(15,23,42,0.05)]">
+            <div className="tableRow tableHead appointmentsTableHead !border-slate-400/60 !border-b-2 !bg-[#E2E8F0] !text-slate-900 !font-extrabold shadow-none">
               <div>المريض</div>
               <div>الطبيب</div>
               <div>العيادة</div>
@@ -1136,7 +1166,14 @@ export default function AppointmentsPage() {
             </div>
             <label className="fieldBlock">
               <span>سبب الإلغاء</span>
-              <textarea rows={3} value={cancelReason} onChange={(event) => setCancelReason(event.target.value)} />
+              <textarea
+                rows={3}
+                value={cancelReason}
+                onChange={(event) => {
+                  setCancelReason(event.target.value);
+                  if (cancelReasonError) setCancelReasonError("");
+                }}
+              />
               {cancelReasonError ? <small>{cancelReasonError}</small> : null}
             </label>
             <div className="formActions">

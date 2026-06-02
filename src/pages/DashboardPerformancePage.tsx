@@ -8,7 +8,7 @@ export default function DashboardPerformancePage() {
 
   if (!model) {
     return (
-      <div className="page dashboardPage">
+      <div className="page dashboardPage pageDashboard pageWide dashboardWidePage w-full">
         <div className="alert alertInfo">جاري تهيئة صفحة الأداء...</div>
       </div>
     );

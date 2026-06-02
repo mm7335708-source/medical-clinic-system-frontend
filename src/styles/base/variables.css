@@ -1,6 +1,6 @@
 :root {
-  --brand: #0a2847;
-  --brand-2: #123b63;
+  --brand: #0f2240;
+  --brand-2: #1a365d;
   --accent: #0ea5e9;
   --accent-2: #17b7a5;
   --text: #0f172a;
@@ -35,8 +35,8 @@
   --info-border: #bfdbfe;
   --info-text: #1e4f8a;
 
-  --shadow-sm: 0 6px 14px rgba(15, 23, 42, 0.06);
-  --shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+  --shadow-sm: 0 8px 18px rgba(15, 23, 42, 0.08);
+  --shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
   --radius-sm: 12px;
   --radius: 16px;
   --sidebar-width: 276px;
@@ -48,10 +48,10 @@
   --fs-label: clamp(13px, 0.85vw, 14px);
   --fs-body: clamp(15px, 0.95vw, 15.5px);
   --fs-body-strong: clamp(15px, 1.02vw, 16px);
-  --fs-title-card: clamp(18px, 1.3vw, 20px);
-  --fs-title-page: clamp(26px, 2.25vw, 32px);
+  --fs-title-card: clamp(19px, 1.45vw, 22px);
+  --fs-title-page: clamp(28px, 2.4vw, 34px);
   --fs-title-top: clamp(16px, 1.2vw, 18px);
-  --fs-value: clamp(21px, 1.8vw, 24px);
+  --fs-value: clamp(24px, 2.1vw, 29px);
 
   --fw-regular: 400;
   --fw-medium: 500;

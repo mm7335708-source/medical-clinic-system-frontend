@@ -10,7 +10,7 @@ export default function DashboardDoctorsPage() {
 
   if (!model) {
     return (
-      <div className="page dashboardPage">
+      <div className="page dashboardPage pageDashboard pageWide dashboardWidePage w-full">
         <div className="alert alertInfo">جاري تهيئة صفحة الأطباء...</div>
       </div>
     );

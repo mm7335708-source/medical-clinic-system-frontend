@@ -341,7 +341,7 @@ export default function DoctorSchedulesPage() {
   }
 
   return (
-    <div className="page doctorSchedulesPage">
+    <div className="page doctorSchedulesPage pageDataTable pageWide">
       <div className="pageHeader">
         <div>
           <div className="pageHeaderTitle">جداول دوام الأطباء</div>

@@ -19,7 +19,7 @@ export default function DashboardPageFrame({
   children,
 }: DashboardPageFrameProps) {
   return (
-    <div className="page dashboardPage">
+    <div className="page dashboardPage pageDashboard pageWide dashboardWidePage w-full">
       <section className="dashboardHero dashboardHeroClinic dashboardHeroCompact">
         <div>
           <h1 className="dashboardHeroTitle">{title}</h1>

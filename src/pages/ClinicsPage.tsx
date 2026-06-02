@@ -289,7 +289,7 @@ export default function ClinicsPage() {
   }
 
   return (
-    <div className="page">
+    <div className="page pageDataTable pageWide">
       <div className="pageHeader">
         <div>
           <div className="pageHeaderTitle">العيادات</div>

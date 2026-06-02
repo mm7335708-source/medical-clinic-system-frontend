@@ -194,3 +194,20 @@
   color: var(--muted);
   line-height: var(--lh-relaxed);
 }
+
+.patientsPage .actionButtonsGroup {
+  gap: 8px;
+}
+
+.patientsPage .actionIconButton,
+.patientsPage .actionIconLink {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+.patientsPage .actionIconButton svg,
+.patientsPage .actionIconLink svg {
+  width: 16px;
+  height: 16px;
+}

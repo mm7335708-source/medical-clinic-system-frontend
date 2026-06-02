@@ -657,7 +657,7 @@ export default function PatientVisitsPage() {
   }
 
   return (
-    <div className="page patientVisitsPage">
+    <div className="page patientVisitsPage pageDataTable pageWide">
       <div className="pageHeader">
         <div>
           <div className="pageHeaderTitle">زيارات المرضى</div>

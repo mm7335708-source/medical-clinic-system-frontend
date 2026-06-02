@@ -5,11 +5,12 @@
   bottom: 0;
   width: var(--sidebar-width);
   direction: rtl;
-  background: radial-gradient(640px 420px at 70% -8%, rgba(14, 165, 233, 0.12), transparent 58%),
-    linear-gradient(180deg, var(--sidebar), var(--sidebar-2));
+  background: radial-gradient(660px 420px at 76% -8%, rgba(56, 189, 248, 0.14), transparent 58%),
+    linear-gradient(180deg, #0f1e34 0%, #0c1729 54%, #091323 100%);
   color: var(--sidebar-text);
-  padding: 16px 15px 14px;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 14px 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: -14px 0 28px rgba(2, 8, 23, 0.36);
   box-sizing: border-box;
   height: 100%;
   overflow: auto;
@@ -18,62 +19,71 @@
 }
 
 .sidebarHeader {
-  padding: 10px 10px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 12px;
+  padding: 10px 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 10px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  border-radius: 14px;
+  padding: 8px 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .brandTitle {
   font-size: var(--fs-title-top);
   font-weight: var(--fw-black);
   letter-spacing: 0.2px;
+  color: #eff6ff;
 }
 
 .brandSub {
   margin-top: 5px;
   font-size: var(--fs-caption);
-  color: var(--sidebar-muted);
+  color: #9ab0c9;
 }
 
 .sidebarNav {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .navGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .navGroupTitle {
   padding: 0 8px;
-  color: var(--sidebar-muted);
-  font-size: 11px;
+  color: #a8c1da;
+  font-size: 12px;
   font-weight: var(--fw-extrabold);
   letter-spacing: 0.35px;
+  text-transform: uppercase;
 }
 
 .navGroupItems {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .navLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--sidebar-text);
   text-decoration: none;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.03);
   transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
   position: relative;
   outline: none;
@@ -83,8 +93,8 @@
 }
 
 .navLink:hover {
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(125, 211, 252, 0.42);
+  background: rgba(255, 255, 255, 0.11);
   transform: translateX(-2px);
 }
 
@@ -94,32 +104,44 @@
 }
 
 .navLinkActive {
-  background: linear-gradient(90deg, rgba(14, 165, 233, 0.18), rgba(14, 165, 233, 0.1));
-  border-color: rgba(14, 165, 233, 0.42);
-  box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.12);
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(30, 64, 175, 0.2));
+  border-color: rgba(125, 203, 244, 0.62);
+  color: #f8fcff;
+  box-shadow: inset 0 0 0 1px rgba(125, 203, 244, 0.26), 0 8px 16px rgba(3, 12, 33, 0.25);
 }
 
 .navLinkActive::before {
   content: "";
   position: absolute;
-  inset-block: 10px;
-  inset-inline-start: 10px;
-  width: 3px;
+  inset-block: 8px;
+  inset-inline-start: 8px;
+  width: 4px;
   border-radius: 4px;
-  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  background: linear-gradient(180deg, #67e8f9, #0ea5e9);
+}
+
+.navLinkIcon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  color: rgba(226, 242, 255, 0.9);
+}
+
+.navLinkText {
+  flex: 1 1 auto;
 }
 
 .sidebarFooter {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .sidebarMeta {
-  padding: 9px 11px;
+  padding: 10px 11px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .metaTitle {

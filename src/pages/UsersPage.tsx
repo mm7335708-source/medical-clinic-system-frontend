@@ -468,7 +468,7 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="page usersPage">
+    <div className="page usersPage pageDataTable pageWide">
       <div className="pageHeader">
         <div>
           <div className="pageHeaderTitle">إدارة المستخدمين</div>
